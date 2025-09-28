@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const pool = require('../db');
+const pool = require('../storages/db');
 
 // Show all courses
 router.get('/', async (req, res) => {
@@ -18,4 +18,4 @@ router.post('/', async (req, res) => {
     res.redirect('/courses');
 })
 
-modules.exports = router;
+module.exports = router;
