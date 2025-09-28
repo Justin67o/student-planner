@@ -1,0 +1,17 @@
+<%- include('layout') %>
+
+<h1>Courses</h1>
+
+<ul>
+  <% courses.forEach(course => { %>
+    <li><%= course.course_name %> - <%= course.course_code %> - <%= course.instructor %></li>
+  <% }) %>
+</ul>
+
+<h2>Add Course</h2>
+<form action="/courses" method="POST">
+  <input type="text" name="course_name" placeholder="Course Name" required>
+  <input type="text" name="course_code" placeholder="Course Code" required>
+  <input type="text" name="instructor" placeholder="Instructor" required>
+  <button type="submit">Add</button>
+</form>
