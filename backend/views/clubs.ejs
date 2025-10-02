@@ -1,0 +1,17 @@
+
+
+<h1>Clubs</h1>
+
+<ul>
+  <% clubs.forEach(club => { %>
+    <li><%= club.title %> - <%= club.meeting_day %> - <%= club.meeting_time %></li>
+  <% }) %>
+</ul>
+
+<h2>Add Club</h2>
+<form action="/clubs" method="POST">
+  <input type="text" name="title" placeholder="Club Name" required>
+  <input type="text" name="meeting_day" placeholder="Meeting Days" required>
+  <input type="text" name="meeting_time" placeholder="Meeting Time" required>
+  <button type="submit">Add</button>
+</form>

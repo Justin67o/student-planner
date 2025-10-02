@@ -1,0 +1,17 @@
+
+
+<h1>Assignments</h1>
+
+<ul>
+  <% assignments.forEach(assignment => { %>
+    <li><%= assignment.title %> - <%= assignment.due_date %> - <%= assignment.course_code %></li>
+  <% }) %>
+</ul>
+
+<h2>Add Assignment</h2>
+<form action="/courses" method="POST">
+  <input type="text" name="title" placeholder="Assignment" required>
+  <input type="text" name="due_date" placeholder="Due Date" required>
+  <input type="text" name="course_id" placeholder="Course Code" required>
+  <button type="submit">Add</button>
+</form>

@@ -1,0 +1,17 @@
+
+
+<h1>Food</h1>
+
+<ul>
+  <% food.forEach(food => { %>
+    <li><%= food.item_name %> - <%= food.quantity %> - <%= food.expiry_date %></li>
+  <% }) %>
+</ul>
+
+<h2>Add Food</h2>
+<form action="/food" method="POST">
+  <input type="text" name="item_name" placeholder="Food" required>
+  <input type="text" name="quantity" placeholder="Quantity" required>
+  <input type="text" name="expiry_date" placeholder="Estimated Expiry Time" required>
+  <button type="submit">Add</button>
+</form>
