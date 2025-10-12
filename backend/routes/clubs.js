@@ -12,7 +12,7 @@ router.get('/', async (req, res) => {
 router.post('/', async (req, res) => {
     const { course_name, course_code, professor } = req.body;
     await pool.query(
-        'INSERT INTO clubs (club_name, description, meeting_day, meeting_time) VALUES ($1, $2, $3)',
+        'INSERT INTO clubs (club_name, meeting_day, meeting_time) VALUES ($1, $2, $3)',
         [club_name, description, meeting_day, meeting_time]
     );
     res.redirect('/clubs');

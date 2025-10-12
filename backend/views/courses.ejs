@@ -4,7 +4,13 @@
 
 <ul>
   <% courses.forEach(course => { %>
-    <li><%= course.course_name %> - <%= course.course_code %> - <%= course.professor %></li>
+    <li>
+      <%= course.course_name %> (<%= course.course_code %>) - <%= course.professor %>
+      <a href="/courses/edit/<%= course.id %>">Edit</a>
+      <form action="/courses/delete/<%= course.id %>" method="POST" style="display:inline;">
+        <button type="submit">Delete</button>
+      </form>
+    </li>
   <% }) %>
 </ul>
 

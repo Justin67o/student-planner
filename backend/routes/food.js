@@ -12,7 +12,7 @@ router.get('/', async (req, res) => {
 router.post('/', async (req, res) => {
     const { item_name, quantity, expiration_date } = req.body;
     await pool.query(
-        'INSERT INTO food (item_name, quantity, added_at, shelf_life) VALUES ($1, $2, $3)',
+        'INSERT INTO food (item_name, quantity, expiry_date) VALUES ($1, $2, $3)',
         [item_name, quantity, expiration_date]
     );
     res.redirect('/food');

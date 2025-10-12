@@ -1,21 +1,12 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const pool = require('../storages/db');
+const courseController = require("../controllers/coursesController");
 
-// Show all courses
-router.get('/', async (req, res) => {
-    const courses = await pool.query('SELECT * FROM courses ORDER BY id');
-    res.render('courses', { courses: courses.rows});
-})
+router.get("/", courseController.getCourses);
+router.post("/", courseController.createCourse);
+router.post("/delete/:id", courseController.deleteCourse);
+router.get("/edit/:id", courseController.showEditForm);
+router.post("/edit/:id", courseController.updateCourse);
 
-// Add new course
-router.post('/', async (req, res) => {
-    const { course_name, course_code, professor } = req.body;
-    await pool.query(
-        'INSERT INTO courses (course_name, course_code, professor) VALUES ($1, $2, $3)',
-        [course_name, course_code, professor]
-    );
-    res.redirect('/courses');
-})
 
 module.exports = router;
