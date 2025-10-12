@@ -1,23 +1,46 @@
+<h1 class="mb-4 text-center">Clubs</h1>
+
+<div class="row justify-content-center">
+
+  <div class="col-12 col-md-8 col-lg-6 mb-4">
+    <ul class="list-group">
+      <% courses.forEach(course=> { %>
+        <li class="list-group-item d-flex flex-column flex-md-row justify-content-between align-items-center mb-2 shadow-sm rounded">
+          <div class="mb-2 mb-md-0 text-center text-md-start">
+            <strong><%= course.course_name %></strong> - <%= course.course_code %> - <%= course.professor %>
+          </div>
+          <div class="text-center text-md-end">
+            <a href="/courses/edit/<%= course.id %>" class="btn btn-sm btn-warning me-2">Edit</a>
+            <form action="/courses/delete/<%= course.id %>" method="POST" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</div>
 
 
-<h1>Courses</h1>
 
-<ul>
-  <% courses.forEach(course => { %>
-    <li>
-      <%= course.course_name %> (<%= course.course_code %>) - <%= course.professor %>
-      <a href="/courses/edit/<%= course.id %>">Edit</a>
-      <form action="/courses/delete/<%= course.id %>" method="POST" style="display:inline;">
-        <button type="submit">Delete</button>
-      </form>
-    </li>
-  <% }) %>
-</ul>
+<h2 class="text-center mb-4">Add Course</h2>
 
-<h2>Add Course</h2>
-<form action="/courses" method="POST">
-  <input type="text" name="course_name" placeholder="Course Name" required>
-  <input type="number" name="course_code" placeholder="Course Code" required>
-  <input type="text" name="professor" placeholder="Professor" required>
-  <button type="submit">Add</button>
-</form>
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <form action="/courses" method="POST" class="p-4 border rounded shadow-sm bg-light">
+      <div class="mb-3">
+        <label for="course_name" class="form-label">Course</label>
+        <input type="text" name="course_name" id="course_name" class="form-control" placeholder="Course Name" required>
+      </div>
+      <div class="mb-3">
+        <label for="course_code" class="form-label">Course Code</label>
+        <input type="number" name="course_code" id="course_code" class="form-control" placeholder="Course Code" required>
+      </div>
+      <div class="mb-3">
+        <label for="professor" class="form-label">Professor</label>
+        <input type="text" name="professor" id="professor" class="form-control" placeholder="Professor" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Add</button>
+    </form>
+  </div>
+</div>

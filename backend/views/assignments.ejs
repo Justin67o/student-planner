@@ -1,23 +1,46 @@
+<h1 class="mb-4 text-center">Assignments</h1>
+
+<div class="row justify-content-center">
+
+  <div class="col-12 col-md-8 col-lg-6 mb-4">
+    <ul class="list-group">
+      <% assignments.forEach(assignment=> { %>
+        <li class="list-group-item d-flex flex-column flex-md-row justify-content-between align-items-center mb-2 shadow-sm rounded">
+          <div class="mb-2 mb-md-0 text-center text-md-start">
+            <strong><%= assignment.title %></strong> - <%= assignment.due_date.toISOString().split('T')[0] %> - <%= assignment.course_code %>
+          </div>
+          <div class="text-center text-md-end">
+            <a href="/assignments/edit/<%= assignment.id %>" class="btn btn-sm btn-warning me-2">Edit</a>
+            <form action="/assignments/delete/<%= assignment.id %>" method="POST" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</div>
 
 
-<h1>Assignments</h1>
 
-<ul>
-  <% assignments.forEach(assignment => { %>
-    <li>
-      <%= assignment.title %> - <%= assignment.due_date.toISOString().split('T')[0] %> - <%= assignment.course_code %>
-      <a href="/assignments/edit/<%= assignment.id %>">Edit</a>
-      <form action="/assignments/delete/<%= assignment.id %>" method="POST" style="display:inline;">
-        <button type="submit">Delete</button>
-      </form>
-    </li>
-  <% }) %>
-</ul>
+<h2 class="text-center mb-4">Add Assignment</h2>
 
-<h2>Add Assignment</h2>
-<form action="/assignments" method="POST">
-  <input type="text" name="title" placeholder="Assignment" required>
-  <input type="date" name="due_date" placeholder="Due Date" required>
-  <input type="number" name="course_code" placeholder="Course Code" required>
-  <button type="submit">Add</button>
-</form>
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <form action="/assignments" method="POST" class="p-4 border rounded shadow-sm bg-light">
+      <div class="mb-3">
+        <label for="item_name" class="form-label">Supply</label>
+        <input type="text" name="title" id="title" class="form-control" placeholder="Assignment" required>
+      </div>
+      <div class="mb-3">
+        <label for="due_date" class="form-label">Quantity</label>
+        <input type="date" name="due_date" id="due_date" class="form-control" placeholder="Due Date" required>
+      </div>
+      <div class="mb-3">
+        <label for="course_code" class="form-label">Category</label>
+        <input type="number" name="course_code" id="course_code" class="form-control" placeholder="Course Code" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Add</button>
+    </form>
+  </div>
+</div>

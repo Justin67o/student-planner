@@ -1,22 +1,46 @@
+<h1 class="mb-4 text-center">Food</h1>
+
+<div class="row justify-content-center">
+
+  <div class="col-12 col-md-8 col-lg-6 mb-4">
+    <ul class="list-group">
+      <% food.forEach(food=> { %>
+        <li class="list-group-item d-flex flex-column flex-md-row justify-content-between align-items-center mb-2 shadow-sm rounded">
+          <div class="mb-2 mb-md-0 text-center text-md-start">
+            <strong><%= food.item_name %></strong> - <%= food.quantity %> - <%= food.expiry_date.toISOString().split('T')[0] %>
+          </div>
+          <div class="text-center text-md-end">
+            <a href="/food/edit/<%= food.id %>" class="btn btn-sm btn-warning me-2">Edit</a>
+            <form action="/food/delete/<%= food.id %>" method="POST" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</div>
 
 
-<h1>Food</h1>
 
-<ul>
-  <% food.forEach(food => { %>
-    <li><%= food.item_name %> - <%= food.quantity %> - <%= food.expiry_date.toISOString().split('T')[0] %>
-     <a href="/food/edit/<%= food.id %>">Edit</a>
-     <form action="/food/delete/<%= food.id %>" method="POST" style="display:inline;">
-        <button type="submit">Delete</button>
-      </form>
-    </li>
-  <% }) %>
-</ul>
+<h2 class="text-center mb-4">Add Food</h2>
 
-<h2>Add Food</h2>
-<form action="/food" method="POST">
-  <input type="text" name="item_name" placeholder="Food" required>
-  <input type="number" name="quantity" placeholder="Quantity" required>
-  <input type="date" name="expiry_date" placeholder="Estimated Expiry Date" required>
-  <button type="submit">Add</button>
-</form>
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <form action="/food" method="POST" class="p-4 border rounded shadow-sm bg-light">
+      <div class="mb-3">
+        <label for="item_name" class="form-label">Item Name</label>
+        <input type="text" name="item_name" id="item_name" class="form-control" placeholder="Item Name" required>
+      </div>
+      <div class="mb-3">
+        <label for="quantity" class="form-label">Quantity</label>
+        <input type="number" name="quantity" id="quantity" class="form-control" placeholder="Quantity" required>
+      </div>
+      <div class="mb-3">
+        <label for="expiry_date" class="form-label">Expiry Date</label>
+        <input type="date" name="expiry_date" id="expiry_date" class="form-control" placeholder="Expiry Date" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Add</button>
+    </form>
+  </div>
+</div>

@@ -1,23 +1,45 @@
+<h1 class="mb-4 text-center">Supplies</h1>
+
+<div class="row justify-content-center">
+
+  <div class="col-12 col-md-8 col-lg-6 mb-4">
+    <ul class="list-group">
+      <% supplies.forEach(supply => { %>
+        <li class="list-group-item d-flex flex-column flex-md-row justify-content-between align-items-center mb-2 shadow-sm rounded">
+          <div class="mb-2 mb-md-0 text-center text-md-start">
+            <strong><%= supply.item_name %></strong> - <%= supply.quantity %> - <%= supply.category %>
+          </div>
+          <div class="text-center text-md-end">
+            <a href="/supplies/edit/<%= supply.id %>" class="btn btn-sm btn-warning me-2">Edit</a>
+            <form action="/supplies/delete/<%= supply.id %>" method="POST" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</div>
 
 
-<h1>Supplies</h1>
+<h2 class="text-center mb-4">Add Supplies</h2>
 
-<ul>
-  <% supplies.forEach(supply => { %>
-    <li><%= supply.item_name %> - <%= supply.quantity %> - <%= supply.category %>
-     <a href="/supplies/edit/<%= supply.id %>">Edit</a>
-      <form action="/supplies/delete/<%= supply.id %>" method="POST" style="display:inline;">
-        <button type="submit">Delete</button>
-      </form>
-    </li>
-  <% }) %>
-</ul>
-
-<h2>Add Supplies</h2>
-<form action="/supplies" method="POST">
-  <input type="text" name="item_name" placeholder="Supply" required>
-  <input type="number" name="quantity" placeholder="Quantity" required>
-  
-  <input type="text" name="category" placeholder="Category" required>
-  <button type="submit">Add</button>
-</form>
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <form action="/supplies" method="POST" class="p-4 border rounded shadow-sm bg-light">
+      <div class="mb-3">
+        <label for="item_name" class="form-label">Supply</label>
+        <input type="text" name="item_name" id="item_name" class="form-control" placeholder="Supply" required>
+      </div>
+      <div class="mb-3">
+        <label for="quantity" class="form-label">Quantity</label>
+        <input type="number" name="quantity" id="quantity" class="form-control" placeholder="Quantity" required>
+      </div>
+      <div class="mb-3">
+        <label for="category" class="form-label">Category</label>
+        <input type="text" name="category" id="category" class="form-control" placeholder="Category" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Add</button>
+    </form>
+  </div>
+</div>
