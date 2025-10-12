@@ -1,10 +1,10 @@
 const pool = require("../storages/db");
 
-// GET all courses
+
 exports.getCourses = async (req, res) => {
   try {
     const result = await pool.query("SELECT * FROM courses ORDER BY id ASC");
-    console.log(result.rows);
+
     res.render("courses", { courses: result.rows });
   } catch (err) {
     console.error(err);
@@ -12,8 +12,9 @@ exports.getCourses = async (req, res) => {
   }
 };
 
-// CREATE a new course
+
 exports.createCourse = async (req, res) => {
+  
   try {
     const { course_name, course_code, professor } = req.body;
     await pool.query(
@@ -27,7 +28,6 @@ exports.createCourse = async (req, res) => {
   }
 };
 
-// DELETE a course
 exports.deleteCourse = async (req, res) => {
   try {
     const { id } = req.params;
@@ -51,7 +51,7 @@ exports.showEditForm = async (req, res) => {
   }
 };
 
-// Handle update submission
+
 exports.updateCourse = async (req, res) => {
   try {
     const { id } = req.params;

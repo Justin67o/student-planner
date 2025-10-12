@@ -1,0 +1,8 @@
+<h1>Edit Item</h1>
+
+<form action="/supplies/edit/<%= supplies.id %>" method="POST">
+  <input type="text" name="item_name" value="<%= supplies.item_name %>" required>
+  <input type="number" name="quantity" value="<%= supplies.quantity %>" required>
+  <input type="text" name="category" value="<%= supplies.category %>" required>
+  <button type="submit">Update Item</button>
+</form>

@@ -1,21 +1,12 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const pool = require('../storages/db');
+const foodController = require("../controllers/foodController");
 
-// Show all food
-router.get('/', async (req, res) => {
-    const food = await pool.query('SELECT * FROM food ORDER BY id');
-    res.render('food', { food: food.rows});
-})
+router.get("/", foodController.getFood);
+router.post("/", foodController.createFood);
+router.post("/delete/:id", foodController.deleteFood);
+router.get("/edit/:id", foodController.showEditForm);
+router.post("/edit/:id", foodController.updateFood);
 
-// Add new food
-router.post('/', async (req, res) => {
-    const { item_name, quantity, expiration_date } = req.body;
-    await pool.query(
-        'INSERT INTO food (item_name, quantity, expiry_date) VALUES ($1, $2, $3)',
-        [item_name, quantity, expiration_date]
-    );
-    res.redirect('/food');
-})
 
 module.exports = router;

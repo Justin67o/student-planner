@@ -1,0 +1,8 @@
+<h1>Edit Assignment</h1>
+
+<form action="/assignments/edit/<%= assignment.id %>" method="POST">
+  <input type="text" name="title" value="<%= assignment.title %>" required>
+  <input type="date" name="due_date" value="<%= assignment.due_date ? assignment.due_date.toISOString().split('T')[0] : '' %>" required>
+  <input type="number" name="course_code" value="<%= assignment.course_code %>" required>
+  <button type="submit">Update Course</button>
+</form>

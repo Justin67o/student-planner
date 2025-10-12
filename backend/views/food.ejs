@@ -4,14 +4,19 @@
 
 <ul>
   <% food.forEach(food => { %>
-    <li><%= food.item_name %> - <%= food.quantity %> - <%= food.expiry_date %></li>
+    <li><%= food.item_name %> - <%= food.quantity %> - <%= food.expiry_date.toISOString().split('T')[0] %>
+     <a href="/food/edit/<%= food.id %>">Edit</a>
+     <form action="/food/delete/<%= food.id %>" method="POST" style="display:inline;">
+        <button type="submit">Delete</button>
+      </form>
+    </li>
   <% }) %>
 </ul>
 
 <h2>Add Food</h2>
 <form action="/food" method="POST">
   <input type="text" name="item_name" placeholder="Food" required>
-  <input type="text" name="quantity" placeholder="Quantity" required>
-  <input type="text" name="expiry_date" placeholder="Estimated Expiry Time" required>
+  <input type="number" name="quantity" placeholder="Quantity" required>
+  <input type="date" name="expiry_date" placeholder="Estimated Expiry Date" required>
   <button type="submit">Add</button>
 </form>

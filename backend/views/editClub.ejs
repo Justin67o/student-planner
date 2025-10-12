@@ -1,0 +1,8 @@
+<h1>Edit Club</h1>
+
+<form action="/clubs/edit/<%= club.id %>" method="POST">
+  <input type="text" name="club_name" value="<%= club.club_name %>" required>
+  <input type="text" name="meeting_day" value="<%= club.meeting_day%>" required>
+  <input type="time" name="meeting_time" value="<%= club.meeting_time %>" required>
+  <button type="submit">Update Club</button>
+</form>
